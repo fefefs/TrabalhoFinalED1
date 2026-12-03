@@ -22,7 +22,7 @@
 #define BYTES_POR_TRANSACAO  3
 #define TAMANHO_DATA         184
 #define POSICAO_MINERADOR    183
-#define SEMENTE_ALEATORIA    1234567UL
+#define SEMENTE_ALEATORIA    1234567
 #define MAX_VALOR_TRANSACAO  50
 #define MENSAGEM_GENESIS     "The Times 03/Jan/2009 Chancellor on brink of second bailout for banks"
 
