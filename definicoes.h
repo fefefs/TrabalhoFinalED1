@@ -32,12 +32,16 @@ typedef struct BlocoNaoMinerado {
     unsigned int nonce;                               // varia de 0 ate 2^32 - 1 na mineracao
     unsigned char data[TAMANHO_DATA];                 // transacoes (3 bytes cada) e minerador em data[183]
     unsigned char hashAnterior[SHA256_DIGEST_LENGTH]; // hash SHA-256 do bloco anterior (zeros no bloco 1)
+    unsigned char quantidadeTransacoes;
 } BlocoNaoMinerado;
 
 // No da lista duplamente encadeada de blocos minerados
 typedef struct BlocoMinerado {
     BlocoNaoMinerado bloco;
-    unsigned char hash[SHA256_DIGEST_LENGTH];         // hash valido encontrado (hash[0] == 0)
+    unsigned char hash[SHA256_DIGEST_LENGTH];
+
+    unsigned char qtdTransacoes;
+
     struct BlocoMinerado *ant;
     struct BlocoMinerado *prox;
 } BlocoMinerado;
