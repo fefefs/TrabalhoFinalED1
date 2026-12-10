@@ -20,6 +20,94 @@ void exibirMenu(void) {
     printf("Escolha uma opcao: ");
 }
 
+void consultaImprimirBlocoPorNumero(
+    const ListaBlockchain *blockchain,
+    unsigned int numero)
+{
+    BlocoMinerado *bloco;
+
+    if (blockchain == NULL) {
+        printf("Blockchain invalida.\n");
+        return;
+    }
+
+    bloco = buscarBlocoPorNumero(blockchain, numero);
+
+    if (bloco == NULL) {
+        printf("Bloco %u nao encontrado.\n", numero);
+        return;
+    }
+
+    imprimirBloco(bloco);
+}
+
+void ordenarVetorBlocosPorNonce(BlocoMinerado *vetor, unsigned int n)
+{
+    unsigned int i, j;
+    BlocoMinerado temp;
+
+    for (i = 1; i < n; i++) {
+        temp = vetor[i];
+        j = i;
+
+        while (j > 0 && vetor[j - 1].bloco.nonce > temp.bloco.nonce) {
+            vetor[j] = vetor[j - 1];
+            j--;
+        }
+
+        vetor[j] = temp;
+    }
+}
+
+void consultaCopiarEOrdenarPorNonce(
+    const ListaBlockchain *blockchain,
+    unsigned int n)
+{
+    BlocoMinerado *vetor;
+    BlocoMinerado *atual;
+    unsigned int i, quantidade;
+
+    if (blockchain == NULL || blockchain->inicio == NULL) {
+        printf("Blockchain vazia.\n");
+        return;
+    }
+
+    if (n == 0) {
+        printf("Quantidade deve ser maior que zero.\n");
+        return;
+    }
+
+    quantidade = n;
+
+    if (quantidade > blockchain->tamanho) {
+        quantidade = blockchain->tamanho;
+    }
+
+    vetor = malloc(quantidade * sizeof(BlocoMinerado));
+
+    if (vetor == NULL) {
+        printf("Erro ao alocar memoria.\n");
+        return;
+    }
+
+    atual = blockchain->inicio;
+
+    for (i = 0; i < quantidade; i++) {
+        vetor[i] = *atual;
+        atual = atual->prox;
+    }
+
+    ordenarVetorBlocosPorNonce(vetor, quantidade);
+
+    printf("\n--- Blocos ordenados por nonce crescente ---\n");
+
+    for (i = 0; i < quantidade; i++) {
+        imprimirBloco(&vetor[i]);
+    }
+
+    free(vetor);
+}
+
 /* [Opcao 2] Imprime o numero e a quantidade de transacoes do ultimo bloco ate o primeiro. */
 void consultaImprimirQtdTransacoesReverso(const ListaBlockchain *blockchain) {
     BlocoMinerado *atual;

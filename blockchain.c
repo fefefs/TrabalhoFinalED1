@@ -334,3 +334,69 @@ void gerarBlockchainCompleta(ListaBlockchain *blockchain,
         );
     }
 }
+int exportarBlockchainArquivoTexto(
+    const ListaBlockchain *blockchain,
+    const char *nomeArquivo)
+{
+    FILE *arquivo;
+    const BlocoMinerado *atual;
+    int i, j, qtd, pos;
+
+    if (blockchain == NULL || nomeArquivo == NULL)
+        return 0;
+
+    arquivo = fopen(nomeArquivo, "w");
+
+    if (arquivo == NULL) {
+        printf("Erro ao criar arquivo.\n");
+        return 0;
+    }
+
+    atual = blockchain->inicio;
+
+    while (atual != NULL) {
+
+        fprintf(arquivo, "\n========== BLOCO %u ==========\n",
+                atual->bloco.numero);
+
+        fprintf(arquivo, "Nonce: %u\n", atual->bloco.nonce);
+
+        fprintf(arquivo, "Minerador: %u\n",
+                atual->bloco.data[POSICAO_MINERADOR]);
+
+        qtd = contarTransacoesBloco(atual);
+
+        fprintf(arquivo, "Quantidade de transacoes: %d\n", qtd);
+
+        fprintf(arquivo, "Hash anterior: ");
+
+        for (i = 0; i < SHA256_DIGEST_LENGTH; i++)
+            fprintf(arquivo, "%02x", atual->bloco.hashAnterior[i]);
+
+        fprintf(arquivo, "\nHash atual: ");
+
+        for (i = 0; i < SHA256_DIGEST_LENGTH; i++)
+            fprintf(arquivo, "%02x", atual->hash[i]);
+
+        fprintf(arquivo, "\n");
+
+        for (j = 0; j < qtd; j++) {
+
+            pos = j * BYTES_POR_TRANSACAO;
+
+            fprintf(arquivo,
+                    "Transacao %d: Origem %u | Destino %u | Valor %u\n",
+                    j + 1,
+                    atual->bloco.data[pos],
+                    atual->bloco.data[pos + 1],
+                    atual->bloco.data[pos + 2]);
+        }
+
+        atual = atual->prox;
+    }
+
+    i = ferror(arquivo);
+    fclose(arquivo);
+
+    return !i;
+}
