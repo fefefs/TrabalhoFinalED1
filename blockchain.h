@@ -33,12 +33,14 @@ int exportarBlockchainArquivoTexto(const ListaBlockchain *blockchain, const char
 
 // Gera aleatoriamente as transacoes de um bloco (a partir do bloco 2) respeitando os saldos disponiveis.
 // Responsavel: Adrian Caua Farias (RA: 2715163)
-void gerarTransacoesBloco(BlocoNaoMinerado *bloco, unsigned int carteira[NUM_ENDERECOS],
-                          ListaSaldos *listaSaldos, MTRand *gerador);
-
+void gerarTransacoesBloco(BlocoNaoMinerado *bloco,
+                          int qtdTransacoes,
+                          unsigned int carteira[NUM_ENDERECOS],
+                          ListaSaldos *listaSaldos,
+                          MTRand *gerador);
 // Prepara um novo bloco nao minerado (numero >= 2) com hashAnterior, minerador e transacoes.
 // Responsavel: Adrian Caua Farias (RA: 2715163)
-void prepararProximoBloco(BlocoNaoMinerado *bloco, unsigned int numero,
+int prepararProximoBloco(BlocoNaoMinerado *bloco, unsigned int numero,
                           const unsigned char hashAnterior[SHA256_DIGEST_LENGTH],
                           unsigned int carteira[NUM_ENDERECOS], ListaSaldos *listaSaldos,
                           MTRand *gerador);
